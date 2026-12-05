@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 25px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        h2 {
+            text-align: center;
+            color: #58a6ff;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #8b949e;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            background-color: #0d1117;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #58a6ff;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #238636;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #2ea043;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            min-height: 24px;
+            word-break: break-all;
+        }
+        .error {
+            color: #f85149;
+            border-color: #f85149 !important;
+        }
+        .success {
+            color: #3fb950;
+            border-color: #3fb950 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Log Calculator</h2>
+
+    <label for="num">Enter your number:</label>
+    <input type="number" id="num" step="any" placeholder="e.g. 79">
+
+    <label for="baseChoice">Do you want a custom base?</label>
+    <select id="baseChoice" onchange="toggleBase()">
+        <option value="n">No (Natural Log - Base e)</option>
+        <option value="y">Yes (Custom Base)</option>
+    </select>
+
+    <div id="customBaseDiv" style="display: none;">
+        <label for="customBase">Enter your desired base:</label>
+        <input type="number" id="customBase" step="any" placeholder="e.g. 10 or 2">
+    </div>
+
+    <button onclick="calculateLog()">Calculate Answer</button>
+
+    <div id="result">Answer will appear here</div>
+</div>
+
+<script>
+    function toggleBase() {
+        const choice = document.getElementById("baseChoice").value;
+        const baseDiv = document.getElementById("customBaseDiv");
+        baseDiv.style.display = (choice === "y") ? "block" : "none";
+    }
+
+    function calculateLog() {
+        const numInput = document.getElementById("num").value;
+        const choice = document.getElementById("baseChoice").value;
+        const resultDiv = document.getElementById("result");
+
+        resultDiv.className = "";
+
+        if (numInput === "") {
+            resultDiv.innerText = "Please enter a number!";
+            resultDiv.classList.add("error");
+            return;
+        }
+
+        const n = parseFloat(numInput);
+
+        if (n <= 0) {
+            resultDiv.innerText = "Invalid!! Domain of logarithm is 0 < x < ∞";
+            resultDiv.classList.add("error");
+            return;
+        }
+
+        if (choice === "y") {
+            const baseInput = document.getElementById("customBase").value;
+            if (baseInput === "") {
+                resultDiv.innerText = "Please enter your desired base!";
+                resultDiv.classList.add("error");
+                return;
+            }
+            const s = parseFloat(baseInput);
+            if (s <= 0 || s === 1) {
+                resultDiv.innerText = "Invalid base! Base must be > 0 and ≠ 1";
+                resultDiv.classList.add("error");
+                return;
+            }
+            const ans = Math.log(n) / Math.log(s);
+            resultDiv.innerText = "Answer = " + ans;
+            resultDiv.classList.add("success");
+        } else {
+            const ans = Math.log(n);
+            resultDiv.innerText = "Answer = " + ans;
+            resultDiv.classList.add("success");
+        }
+    }
+</script>
+
+</body>
+</html>
